@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Split an HOA or condo project budget by unit, common interest, or square footage. Compare reserve credits and payment plans.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>HOA Special Assessment Splitter</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./demo.js"></script>
+</head>
+<body>
+  <header class="shell masthead">
+    <a href="https://github.com/shihaowei49-cloud/hoa-special-assessment-splitter">Source on GitHub</a>
+    <div class="intro">
+      <h1>HOA special<br>assessment splitter</h1>
+      <p>Allocate a project across units, apply reserves, and compare each owner's upfront and monthly payment.</p>
+    </div>
+  </header>
+  <main class="shell">
+    <noscript><p>Enable JavaScript to run the calculator.</p></noscript>
+    <div class="workbench">
+      <form id="inputs">
+        <h2>Project inputs</h2>
+        <div class="fields">
+          <label>Project budget ($)<input name="budget" inputmode="decimal" value="1000.01" required></label>
+          <label>Reserve offset ($)<input name="reserve" inputmode="decimal" value="100.01" required></label>
+        </div>
+        <label>Allocation method
+          <select name="method">
+            <option value="equal">Equal per unit</option>
+            <option value="percentage-interest" selected>Percentage interest</option>
+            <option value="square-footage">Square footage</option>
+          </select>
+        </label>
+        <label>Units
+          <textarea name="units" rows="4" spellcheck="false" required aria-describedby="unit-format">1A | 12.5 | 1000
+1B | 37.5 | 1250
+2A | 50 | 1750</textarea>
+        </label>
+        <p id="unit-format" class="hint">One unit per line: ID | interest % | sq ft. Enter 100% across all units for percentage interest.</p>
+        <details open>
+          <summary>Payment terms</summary>
+          <div class="fields">
+            <label>Months<input name="months" type="number" min="1" max="600" value="12" required></label>
+            <label>Annual interest (%)<input name="annual" inputmode="decimal" value="6" required></label>
+            <label>Upfront discount (%)<input name="discount" inputmode="decimal" value="5" required></label>
+          </div>
+        </details>
+        <details>
+          <summary>Late-fee policy</summary>
+          <div class="fields">
+            <label>Grace days<input name="grace" type="number" min="0" step="1" value="5" required></label>
+            <label>Days past due<input name="elapsed" type="number" min="0" step="1" value="6" required></label>
+            <label>Flat fee ($)<input name="flat" inputmode="decimal" value="5" required></label>
+            <label>Fee on overdue balance (%)<input name="lateRate" inputmode="decimal" value="2" required></label>
+            <label>Fee cap ($, optional)<input name="cap" inputmode="decimal" value="20"></label>
+          </div>
+        </details>
+        <button type="submit">Calculate assessment</button>
+        <p id="error" class="error" role="alert"></p>
+      </form>
+      <section class="results" id="results" aria-labelledby="results-title" hidden>
+        <h2 id="results-title">Allocation ledger</h2>
+        <dl class="metrics" aria-live="polite">
+          <div><dt>Project budget</dt><dd id="gross-total"></dd></div>
+          <div><dt>Funded by reserves</dt><dd id="reserve-total"></dd></div>
+          <div><dt>Owners owe</dt><dd id="net-total"></dd></div>
+        </dl>
+        <div class="table-scroll" tabindex="0" aria-label="Unit allocation table">
+          <table>
+            <caption>Assessment and payment options by unit</caption>
+            <thead><tr><th scope="col">Unit</th><th scope="col">Gross</th><th scope="col">Reserve</th><th scope="col">Net</th><th scope="col">Upfront</th><th scope="col">Installment total</th></tr></thead>
+            <tbody id="allocations"></tbody>
+          </table>
+        </div>
+        <section class="breakdown" aria-labelledby="schedule-title">
+          <h2 id="schedule-title">Monthly schedule</h2>
+          <label class="picker">Unit<select id="unit"></select></label>
+          <p id="fee-summary" class="hint" aria-live="polite"></p>
+          <div class="table-scroll schedule" tabindex="0" aria-label="Selected unit payment schedule">
+            <table>
+              <caption id="schedule-caption"></caption>
+              <thead><tr><th scope="col">Month</th><th scope="col">Payment</th><th scope="col">Principal</th><th scope="col">Interest</th><th scope="col">Balance</th></tr></thead>
+              <tbody id="installments"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </div>
+  </main>
+  <footer class="shell related">
+    <p><a href="https://hoaspecial.shihaoeth.site/?utm_source=github_oss&amp;utm_medium=repo_pages&amp;utm_campaign=quality_wave_6">HOA Special Assessment Calculator</a></p>
+    <p><a href="https://camrecon.shihaoeth.site/?utm_source=github_oss&amp;utm_medium=repo_pages&amp;utm_campaign=quality_wave_6">CAM Reconciliation Calculator</a></p>
+  </footer>
+</body>
+</html>
